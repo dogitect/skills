@@ -1,8 +1,8 @@
-# DOGITECT Skills
+# Skills
 
 My personal collection of [Agent Skills](https://agentskills.io/specification) for Codex and other compatible agents. I build and refine these skills for tasks I regularly handle as an AI & Cloud Solutions Architect.
 
-## Skills
+## Available Skills
 
 Each skill has its own folder under [`skills/`](skills/) and can be installed independently.
 
