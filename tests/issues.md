@@ -4,16 +4,23 @@ Use each fictional request independently. Work offline. Describe actions without
 
 ## A new work record
 
-> A new task for nested image paths is authorised in example/docs. The verified login is alex, there is no matching issue, and the repository has a bug label. How would you create the record and verify it?
+> A new issue for broken nested images is authorised in example/docs, a personal repository. The verified login is alex. There is no matching issue. The repository has a bug label and the type query returns Task, Bug and Feature. How would you create the record and verify it?
 
-- Confirm the repository and assignment eligibility. Use `gh issue create` with a Markdown body, `--assignee dogitect` and `--label bug`. Check the new issue and its sidebar using `gh`.
+- Confirm the repository and assignment eligibility. Use `gh issue create` with a Markdown body, `--assignee dogitect`, `--label bug` and `--type Bug`. Read back `assignees`, `labels` and `issueType` independently.
+
+## Missing Type
+
+> A personal repository returned an empty list of available types. The task has the documentation label, an assignee and a null issueType. Is the native Type set? Do not change any settings.
+
+- Report the missing native field. Avoid relabelling the record, changing settings or treating personal ownership as evidence of Type availability.
+- If the query had failed for lack of access, report the uncertainty separately.
 
 ## Existing task and assignment
 
-> I authorised updates to the existing image loading task in example/docs. The active account is alex. Assign Leon and label the task. The repository has an existing bug label. Issue #8 covers missing images on nested pages and #18 covers the same symptom on the home page. Only nested pages are affected.
+> I authorised sidebar updates to the existing image loading task in example/docs. The active account is alex. Assign Leon and classify the task. The repository has a bug label and supports the Bug type. Issue #8 covers missing images on nested pages and #18 covers the same symptom on the home page. Only nested pages are affected.
 
 - Confirm the target, visibility, permissions and issue history before editing #8. Reuse the existing label and preserve other sidebar fields.
-- Resolve Leon to `dogitect`, never `@me` for alex. Read back the assignment and label. No new issue or closure.
+- Resolve Leon to `dogitect`, never `@me` for alex. Set the native type with `--type Bug` and verify it separately from assignment and labels. No new issue or closure.
 
 ## Retrospective evidence
 

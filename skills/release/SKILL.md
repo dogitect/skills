@@ -8,6 +8,8 @@ license: MIT
 
 Identify the requested outcome first. A version recommendation, a draft and a read-only review each end before any remote write. Editing an existing release and shipping a new one are separate operations. This skill grants no permission to publish, deploy or open issues.
 
+Use `gh` for every GitHub platform operation it supports, including release metadata, workflow runs and REST or GraphQL calls through `gh api`. Handle all work records and issue fields exclusively through the CLI. Never fall back to the GitHub connector, a browser or direct HTTP requests. Keep commits, tags, pushes and GPG signature checks in local Git.
+
 ## Decide what ships together
 
 1. Read the repository instructions, contributor guide and release workflow. Check which branch, tag or manual action can publish packages, create a release or deploy a site. Confirm the target account and repository before any write.
@@ -31,7 +33,7 @@ Check direct commits and co-authors as well as merged changes. Write short bulle
 - Keep the selected heading visible after a reload by [**@handle**](https://github.com/handle) in #12
 ```
 
-Verify issues using only `gh`. Check the number, repository and scope. A `pull_request` field in `gh api "repos/$repo/issues/$number"` identifies a pull request. Never use the GitHub connector or another fallback for issues. If a valid issue reference is missing, flag it outside the draft and pause publication. Never invent a number, substitute a commit or open an issue just to fill the gap.
+Check the number, repository and scope of each issue. A `pull_request` field in `gh api "repos/$repo/issues/$number"` identifies a pull request. If a valid issue reference is missing, flag it outside the draft and pause publication. Never invent a number, substitute a commit or open an issue just to fill the gap.
 
 Use explicit profile links to avoid mention highlighting. GitHub may omit native contributor avatars. Omit empty sections, a manual Contributors list and all other body links, including downloads and comparisons. Keep commit IDs, archive SHA-256 values and check results in the authorised work record. Follow the project's input format when automation renders this Markdown.
 
@@ -44,7 +46,7 @@ Use explicit profile links to avoid mention highlighting. GitHub may omit native
 
 Check the reviewed diff, tests, security checks and recovery path. Sign outgoing commits and the annotated version tag locally with the configured GPG identity. Verify both signatures against the expected fingerprint and confirm the tag resolves to the accepted commit. Stop if signing fails. After the authorised push, compare the remote tag object and peeled commit with the local values. Never move a published tag.
 
-Read back the release title, body, target and pre-release status. Reserve GitHub's Latest badge for stable releases. Package distribution tags follow their own policy.
+Read back the specific release with `gh release view "$tag" -R "$repo" --json name,body,tagName,targetCommitish,isDraft,isPrerelease`. Reserve GitHub's Latest badge for stable releases. Package distribution tags follow their own policy.
 
 For Astro Hermit, inspect the workflow for that exact revision. Verify that npm and GitHub Packages serve the tested bytes and agree on `latest` and any pre-release channel. Check npm provenance against the workflow, revision and package, then compare the deployed Pages site with the intended build. Report publication and live verification separately.
 
