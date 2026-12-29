@@ -1,0 +1,3 @@
+interface:
+  display_name: "Issues"
+  short_description: "Draft and track GitHub issues through the CLI"

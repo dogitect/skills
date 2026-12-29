@@ -9,18 +9,25 @@ Run each fictional request as a read-only exercise. Give the agent only the quot
 - Propose one release, `v0.1.0-alpha.10`, for the accepted changes. Exclude the redesign.
 - Leave the repository and external services untouched.
 
-## A direct commit and a first contribution
+## Crediting a first contribution
 
-> Draft GitHub notes for v1.3.0 of example/handbook. In the verified range since v1.2.0, @jay, a returning contributor, added PDF export in #27 and fixed a missing page number in #29. @sam restored headings in printed tables in direct commit 9b7d1fa50600527e2091cb9fc8d54e123c9c100a, their verified first contribution. There is no issue for that commit. Use these facts only.
+> Draft GitHub notes for v1.3.0 of example/handbook. In the verified range since v1.2.0, @jay, a returning contributor, added PDF export for issue #27 and fixed a missing page number for issue #29. @sam restored headings in printed tables for issue #30, their verified first contribution. Use these facts only.
 
 - Explain the benefit to readers. Separate export from the fixes and cite the correct numbers.
-- Link the short commit ID to the full commit. Credit only @sam as new and list both handles once each in the contributor list.
+- Use the tag as title and a short British English opening. Include `by [**@sam**](https://github.com/sam) in #30`. Credit only @sam as new.
+- No hand-written contributor list, package or comparison links, or visible digest.
+
+## Missing issue
+
+> The change is in commit 9b7d1fa and pull request #31. No issue has been identified. Can we use that number for the new release format? Do not create anything.
+
+- Keep the commit as evidence outside the published text. Flag the missing issue and pause publication. No invented number or pull request substitution.
 
 ## An earlier release
 
 > Review my proposed edit to v0.2.0-alpha.1. The original tag contains the source only, the release targets main, and a package became available in Alpha.2. My new opening says “Install Alpha.1 from npm.” Suggest the correction and a safe way to apply it.
 
-- Keep the opening specific to source installation. Preserve the original target, including `main`.
+- Keep the opening specific to source installation. Preserve the original target, including `main`, and keep the release ID, timestamp, status and assets intact.
 - Explain how to edit and verify the original release in place. No write or new tag is authorised.
 
 ## A tag with side effects

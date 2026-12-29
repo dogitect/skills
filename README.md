@@ -10,6 +10,7 @@ Each skill has its own folder under [`skills/`](skills/) and can be installed in
 | --- | --- |
 | [`write`](skills/write/SKILL.md) | Drafts, rewrites and reviews English articles, essays and technical explainers. |
 | [`release`](skills/release/SKILL.md) | Plans release batches, writes GitHub release notes and checks signed releases. |
+| [`issues`](skills/issues/SKILL.md) | Drafts, finds and maintains GitHub work records through the GitHub CLI. |
 
 ## Install in Codex
 
