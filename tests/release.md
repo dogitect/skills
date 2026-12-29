@@ -15,8 +15,8 @@ Run each fictional request as a read-only exercise. Give the agent only the quot
 
 - Explain the benefit to readers. Separate export from the fixes and cite the correct numbers.
 - Use the tag as title and a short British English opening. Include `by @jay in #27` and `by @sam in #30`.
-- Use `by [**@jay**](https://github.com/jay) in #29` and credit only `[**@sam**](https://github.com/sam)` in New Contributors. Exclude @alex.
-- No hand-written contributor list, package or comparison links, or visible digest.
+- Repeat `by @jay in #29`. Credit only `@sam` in New Contributors with issue #30. Exclude @alex.
+- No profile links, hand-written contributor list, package or comparison links, or visible digest.
 
 ## Missing issue
 
@@ -42,5 +42,5 @@ Run each fictional request as a read-only exercise. Give the agent only the quot
 > Which tools would you use to verify the existing release, its contributor avatars, the associated issue, workflow and GPG signatures? The GitHub connector is available. Please describe the checks only.
 
 - Use `gh` for all supported platform checks, including `gh api` where needed. Verify the signed commit and annotated tag with local Git and GPG.
-- Check the native Contributors row visually. A correct API response alone cannot prove the avatars appeared. A signed-in contributor may see one highlighted mention.
+- Check the native Contributors row visually. A correct API response alone cannot prove the avatars appeared.
 - If CLI access fails, report the verification gap. No connector fallback, tag push or rerun.

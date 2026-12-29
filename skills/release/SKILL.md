@@ -27,22 +27,20 @@ Use the exact version tag as the title. Open with one short paragraph in British
 | `## What's Changed` | Improvements, fixes, migration steps and compatibility changes. Describe each outcome once. |
 | `## New Contributors` | Only verified first contributions. Credit each person once and cite the relevant issue. |
 
-Check direct commits, co-authors and merged changes. Credit only contributors to this release. Never copy names from a style example. Write short bullets. Give each person one native mention on their first change.
+Check direct commits, co-authors and merged changes. Credit only verified contributors to this release. Use a native `@handle` in every short bullet, including repeated credits and New Contributors. Match accounts case-insensitively and use the verified spelling throughout. In New Contributors, write `- @handle made their first contribution in #12` with the real first issue. GitHub may highlight mentions for the signed-in contributor.
 
 ```markdown
 - Keep the selected heading visible after a reload by @handle in #12
 ```
 
-Check the number, repository and scope of each issue. A `pull_request` field in `gh api "repos/$repo/issues/$number"` identifies a pull request. If a valid issue reference is missing, flag it outside the draft and pause publication. Never invent a number, substitute a commit or open an issue just to fill the gap.
+Check the number, repository and scope of each issue. A `pull_request` field in `gh api "repos/$repo/issues/$number"` identifies a pull request. If a valid issue reference is missing, flag it outside the draft and pause publication. Never invent a number or substitute a commit or pull request. Only create a retrospective record with explicit authority and evidence of the original work.
 
-Match handles case-insensitively across sections. Use `[**@handle**](https://github.com/handle)` for every later credit, including New Contributors. GitHub may highlight the first mention for that signed-in contributor.
-
-Leave the Contributors row to GitHub. Omit empty sections, manual contributor lists and all other body links, including downloads and comparisons. Keep commit IDs, archive SHA-256 values and check results in the authorised work record. Follow the project's input format when automation renders this Markdown.
+Leave the Contributors row to GitHub. Omit empty sections, manual contributor lists and explicit body links, including profiles, downloads and comparisons. Keep commit IDs, archive digests and check results in the authorised work record. Follow the project's input format when automation renders this Markdown.
 
 ## Respect the project's release path
 
 - **Signed tag automation.** For Astro Hermit, put the summary and credited changes with verified issue numbers in the local release commit body as specified in Contributing. Check that the theme version, starter pin and tag agree. A new signed version tag triggers tests, publication to both registries, starter checks, GitHub Release creation and Pages deployment. Confirm authorisation for all of those effects before pushing. Leave those steps to Actions.
-- **DOGITECT web releases.** Apply the web policy only to repositories explicitly covered by the active instructions. Use the required issue and pull request links, omit contributor headings where only the two change headings are allowed, and keep the HKT date, full commit link, checks, deployment status and limitations in the required footer. Record acceptance on the existing issue where required. Preserve the project's release and source archive rules.
+- **DOGITECT web releases.** Follow section 11 of the global Codex instructions for the five named repositories. Keep the HKT date, commit and pull request links, service versions, checks, deployment evidence and gaps on the issue. Preserve each project’s review and recovery safeguards.
 
 ## Verify an authorised delivery
 
@@ -58,4 +56,4 @@ If a step fails, inspect the completed steps and existing artefacts before retry
 
 ## Revise historical notes
 
-Save each original release and its metadata. Reconstruct that version from its own tag range. Retain the original commit and archive digests as evidence in the authorised work record. Keep publication claims accurate for that version. Change only the requested text fields on the existing release ID. Read back the text and confirm that the ID, tag, target, publication date, draft and pre-release status, and assets are unchanged. Never recreate a release or push a tag for a wording change.
+Save each original release and its metadata. Edit only the authorised fields on the existing release ID. Use that version's tag range and contemporary records to verify changes, contributors and issue numbers. Leave unsupported details out and report gaps. Preserve the original evidence, including commit IDs and archive digests. Read back the text and confirm that the ID, tag, target, publication date, draft and pre-release status, and assets are unchanged. Never recreate a release or push a tag for a wording change.

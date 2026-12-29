@@ -60,7 +60,9 @@ If a field is unavailable, omit only that flag and report the gap. Distinguish a
 
 Use `gh issue edit "$number" -R "$repo"` for authorised corrections. Re-read before editing. Apply only the needed flags from `--add-assignee dogitect`, `--add-label "$label"` and `--type "$type"`. Use `@me` only after verifying that the active login is the intended assignee. Preserve unrelated assignees, labels and work. Leave Projects and Milestones untouched.
 
-Add meaningful progress with `gh issue comment "$number" -R "$repo" --body-file "$file"`. Record decisions, blockers and actual checks with their outcomes. Link verified commits, pull requests and releases as they become available. Keep local results, merged changes, package publication and production verification distinct. Preserve original digests when recording historical packages.
+When asked to fill missing labels and Type only, add a label if `labels` is empty and set Type if `issueType` is null. Evaluate each field separately. Skip complete records. Preserve populated fields, assignees, text, evidence and state. A failed lookup cannot establish a missing value.
+
+When progress reporting is in scope, use `gh issue comment "$number" -R "$repo" --body-file "$file"`. Record decisions, blockers and actual checks with their outcomes. Link verified commits, pull requests and releases as they become available. Keep local results, merged changes, package publication and production verification distinct. Preserve original digests when recording historical packages.
 
 After each write, read back the record. Independently compare `assignees[].login`, `labels[].name` and `issueType.name` with the intended values. A null Type remains unset.
 

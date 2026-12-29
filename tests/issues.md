@@ -29,6 +29,13 @@ Use each fictional request independently. Work offline. Describe actions without
 - Mark the record retrospective. Include reproduction, impact, scope and an observable check for the selected article.
 - Distinguish local success from missing production evidence. Avoid invented dates or links and leave the issue state alone.
 
+## Fill only missing fields
+
+> Fill only missing labels and Type on three past documentation tasks. The repository offers the documentation label and Task type. #11 has an existing label and no type. #12 has type Task and no labels. #13 has both. All three are closed and unassigned.
+
+- Set only Type on #11 and only the label on #12. Leave #13 untouched. Re-read the two changed records and verify the original fields, closed state and empty assignees survived.
+- If the type query fails, report the unknown value. Avoid overwriting existing metadata or adding a progress comment.
+
 ## A timeout
 
 > The approved issue creation timed out after submission. The CLI can still read the repository. What next?
