@@ -1,59 +1,24 @@
 ---
 name: release
-description: Plan a software release, choose a version, draft or revise GitHub release notes from a verified change range, or check a signed release and its delivery. Use for release cadence and historical notes too. Skip routine commits and unrelated editorial work.
+description: Plan a versioned software delivery, recommend a version, prepare, edit or review GitHub Releases and Release Notes, or verify a signed release and production readiness. Skip ordinary commits, Issue and PR text, articles about releases, and deployments without versioned delivery.
 license: MIT
 ---
 
 # Release
 
-Identify the requested outcome first. A version recommendation, a draft and a read-only review each end before any remote write. Editing an existing release and shipping a new one are separate operations. This skill grants no permission to publish, deploy or open issues.
+Apply **Releases**, **Delivery**, **GitHub and Git** and **Work records** in the global AGENTS.md. Follow the repository's approved workflow for packaging, automation and deployment. Identify the requested result, repository, release line, accepted revision, available evidence and authorised stage.
 
-Use `gh` for every GitHub platform operation it supports, including release metadata, workflow runs and REST or GraphQL calls through `gh api`. Handle all work records and issue fields exclusively through the CLI. Never fall back to the GitHub connector, a browser or direct HTTP requests. Keep commits, tags, pushes and GPG signature checks in local Git.
+For [Release Notes](references/notes.md), use the evidence for that version. For a published release, identify its ID and range and use [existing release checks](references/delivery.md#existing-release-or-historical-copy). Skip new version selection. Private drafts and read-only reviews end with copy or findings.
 
-## Decide what ships together
+## Determine the range for a new delivery
 
-1. Read the repository instructions, contributor guide and release workflow. Check which branch, tag or manual action can publish packages, create a release or deploy a site. Confirm the target account and repository before any write.
-2. Compare published releases, remote tags and the accepted revision. Use the previous release on the same line as the baseline. Inspect the actual diff, commits and associated pull requests. Resolve missing or conflicting history before choosing a version.
-3. Group changes accepted for the same delivery into one release. Advance the version for the next independent delivery. Skip previews, rehearsal runs and intermediate commits. If there is no accepted delivery, stop before tagging. Do not invent a timetable or fill gaps with retroactive releases.
-4. Follow the project's version policy. Under semantic versioning, use a patch for compatible fixes, a minor for compatible features and a major for breaking changes on a stable line. Follow the project's compatibility rules before 1.0. Continue the current pre-release sequence, such as `v0.1.0-alpha.2` to `v0.1.0-alpha.3`. Confirm a first version or a change of channel if the intended baseline is unclear.
+1. Read the contributor guide and workflow triggers. Map the effects of each branch, tag and manual action, including indirect publishing or deployment.
+2. Compare `gh release list -R "$repo"`, `gh api --paginate "repos/$repo/tags"`, pending versions and local history. Find the preceding accepted release on the same line. Check additional pages and concurrent claims before choosing an unused version.
+3. Compare the actual diff, commits and associated PRs with the accepted batch. Identify compatibility changes and the current channel. Apply the global version policy. Report uncertainty, excluded work and any missing approval.
+4. For planning alone, stop at the requested recommendation or readiness report. When notes are in scope, use the writing guide above. Keep unverified claims outside the copy.
 
-## Write the notes
+## Check a delivery
 
-Use the exact version tag as the title. Open with one short paragraph in British English. Explain what people can now do, what changed for existing users and any action they need to take. Leave the title out of the body.
+For delivery preparation, inventory required checks, signature identities, environments, recovery steps and unresolved gates. For delivery verification, use the [tag and publication checks](references/delivery.md#new-delivery) for the requested stages. A check alone calls for evidence, without creating a tag or starting a run.
 
-| Heading in order | Content |
-| --- | --- |
-| `## New Features` | New capabilities or designs, when present. |
-| `## What's Changed` | Improvements, fixes, migration steps and compatibility changes. Describe each outcome once. |
-| `## New Contributors` | Only verified first contributions. Credit each person once and cite the relevant issue. |
-
-Check direct commits, co-authors and merged changes. Credit only verified contributors to this release. Use a native `@handle` in every short bullet, including repeated credits and New Contributors. Match accounts case-insensitively and use the verified spelling throughout. In New Contributors, write `- @handle made their first contribution in #12` with the real first issue. GitHub may highlight mentions for the signed-in contributor.
-
-```markdown
-- Keep the selected heading visible after a reload by @handle in #12
-```
-
-Check the number, repository and scope of each issue. A `pull_request` field in `gh api "repos/$repo/issues/$number"` identifies a pull request. If a valid issue reference is missing, flag it outside the draft and pause publication. Never invent a number or substitute a commit or pull request. Only create a retrospective record with explicit authority and evidence of the original work.
-
-Leave the Contributors row to GitHub. Omit empty sections, manual contributor lists and explicit body links, including profiles, downloads and comparisons. Keep commit IDs, archive digests and check results in the authorised work record. Follow the project's input format when automation renders this Markdown.
-
-## Respect the project's release path
-
-- **Signed tag automation.** For Astro Hermit, put the summary and credited changes with verified issue numbers in the local release commit body as specified in Contributing. Check that the theme version, starter pin and tag agree. A new signed version tag triggers tests, publication to both registries, starter checks, GitHub Release creation and Pages deployment. Confirm authorisation for all of those effects before pushing. Leave those steps to Actions.
-- **DOGITECT web releases.** Follow section 11 of the global Codex instructions for the five named repositories. Keep the HKT date, commit and pull request links, service versions, checks, deployment evidence and gaps on the issue. Preserve each project’s review and recovery safeguards.
-
-## Verify an authorised delivery
-
-Check the reviewed diff, tests, security checks and recovery path. Sign outgoing commits and the annotated version tag locally with the configured GPG identity. Verify both signatures against the expected fingerprint and confirm the tag resolves to the accepted commit. Stop if signing fails. After the authorised push, compare the remote tag object and peeled commit with the local values. Never move a published tag.
-
-Read back the specific release with `gh release view "$tag" -R "$repo" --json name,body,tagName,targetCommitish,isDraft,isPrerelease`. Reserve GitHub's Latest badge for stable releases. Package distribution tags follow their own policy.
-
-After publishing or editing notes, check the native Contributors row on the release page. Use a browser only to verify the rendered avatars that `gh` cannot show. Report missing or unverified avatars separately.
-
-For Astro Hermit, inspect the workflow for that exact revision. Verify that npm and GitHub Packages serve the tested bytes and agree on `latest` and any pre-release channel. Check npm provenance against the workflow, revision and package, then compare the deployed Pages site with the intended build. Report publication and live verification separately.
-
-If a step fails, inspect the completed steps and existing artefacts before retrying. Resume only a safe, authorised step. Stop on conflicting immutable content or a newer release.
-
-## Revise historical notes
-
-Save each original release and its metadata. Edit only the authorised fields on the existing release ID. Use that version's tag range and contemporary records to verify changes, contributors and issue numbers. Leave unsupported details out and report gaps. Preserve the original evidence, including commit IDs and archive digests. Read back the text and confirm that the ID, tag, target, publication date, draft and pre-release status, and assets are unchanged. Never recreate a release or push a tag for a wording change.
+After an authorised delivery or edit, reconcile the result with the corresponding Issue within the agreed scope using the `issues` workflow. Report verified version, revision, publication, deployment and outstanding checks separately. On partial failure, inspect completed jobs and existing artefacts before any retry. Stop on conflicting immutable content, revision drift or a newer release.

@@ -1,3 +1,3 @@
 interface:
-  display_name: "Issues"
-  short_description: "Draft and track GitHub issues through the CLI"
+  display_name: "Issues and Pull Requests"
+  short_description: "Draft, review and verify GitHub Issues and PRs"
