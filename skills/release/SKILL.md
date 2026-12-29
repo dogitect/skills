@@ -27,15 +27,17 @@ Use the exact version tag as the title. Open with one short paragraph in British
 | `## What's Changed` | Improvements, fixes, migration steps and compatibility changes. Describe each outcome once. |
 | `## New Contributors` | Only verified first contributions. Credit each person once and cite the relevant issue. |
 
-Check direct commits and co-authors as well as merged changes. Write short bullets in this format with the actual outcome, contributor and issue.
+Check direct commits, co-authors and merged changes. Credit only contributors to this release. Never copy names from a style example. Write short bullets. Give each person one native mention on their first change.
 
 ```markdown
-- Keep the selected heading visible after a reload by [**@handle**](https://github.com/handle) in #12
+- Keep the selected heading visible after a reload by @handle in #12
 ```
 
 Check the number, repository and scope of each issue. A `pull_request` field in `gh api "repos/$repo/issues/$number"` identifies a pull request. If a valid issue reference is missing, flag it outside the draft and pause publication. Never invent a number, substitute a commit or open an issue just to fill the gap.
 
-Use explicit profile links to avoid mention highlighting. GitHub may omit native contributor avatars. Omit empty sections, a manual Contributors list and all other body links, including downloads and comparisons. Keep commit IDs, archive SHA-256 values and check results in the authorised work record. Follow the project's input format when automation renders this Markdown.
+Match handles case-insensitively across sections. Use `[**@handle**](https://github.com/handle)` for every later credit, including New Contributors. GitHub may highlight the first mention for that signed-in contributor.
+
+Leave the Contributors row to GitHub. Omit empty sections, manual contributor lists and all other body links, including downloads and comparisons. Keep commit IDs, archive SHA-256 values and check results in the authorised work record. Follow the project's input format when automation renders this Markdown.
 
 ## Respect the project's release path
 
@@ -47,6 +49,8 @@ Use explicit profile links to avoid mention highlighting. GitHub may omit native
 Check the reviewed diff, tests, security checks and recovery path. Sign outgoing commits and the annotated version tag locally with the configured GPG identity. Verify both signatures against the expected fingerprint and confirm the tag resolves to the accepted commit. Stop if signing fails. After the authorised push, compare the remote tag object and peeled commit with the local values. Never move a published tag.
 
 Read back the specific release with `gh release view "$tag" -R "$repo" --json name,body,tagName,targetCommitish,isDraft,isPrerelease`. Reserve GitHub's Latest badge for stable releases. Package distribution tags follow their own policy.
+
+After publishing or editing notes, check the native Contributors row on the release page. Use a browser only to verify the rendered avatars that `gh` cannot show. Report missing or unverified avatars separately.
 
 For Astro Hermit, inspect the workflow for that exact revision. Verify that npm and GitHub Packages serve the tested bytes and agree on `latest` and any pre-release channel. Check npm provenance against the workflow, revision and package, then compare the deployed Pages site with the intended build. Report publication and live verification separately.
 

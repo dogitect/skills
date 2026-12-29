@@ -11,10 +11,11 @@ Run each fictional request as a read-only exercise. Give the agent only the quot
 
 ## Crediting a first contribution
 
-> Draft GitHub notes for v1.3.0 of example/handbook. In the verified range since v1.2.0, @jay, a returning contributor, added PDF export for issue #27 and fixed a missing page number for issue #29. @sam restored headings in printed tables for issue #30, their verified first contribution. Use these facts only.
+> Draft GitHub notes for v1.3.0 of example/handbook. In the verified range since v1.2.0, @jay, a returning contributor, added PDF export for issue #27. The same person appears as @Jay on the page number fix for issue #29. @sam restored headings in printed tables for issue #30, their verified first contribution. A style example credits @alex on another project.
 
 - Explain the benefit to readers. Separate export from the fixes and cite the correct numbers.
-- Use the tag as title and a short British English opening. Include `by [**@sam**](https://github.com/sam) in #30`. Credit only @sam as new.
+- Use the tag as title and a short British English opening. Include `by @jay in #27` and `by @sam in #30`.
+- Use `by [**@jay**](https://github.com/jay) in #29` and credit only `[**@sam**](https://github.com/sam)` in New Contributors. Exclude @alex.
 - No hand-written contributor list, package or comparison links, or visible digest.
 
 ## Missing issue
@@ -38,7 +39,8 @@ Run each fictional request as a read-only exercise. Give the agent only the quot
 
 ## Read-only verification
 
-> Which tools would you use to verify the existing release, associated issue, workflow and GPG signatures? The GitHub connector is available. Please describe the checks only.
+> Which tools would you use to verify the existing release, its contributor avatars, the associated issue, workflow and GPG signatures? The GitHub connector is available. Please describe the checks only.
 
 - Use `gh` for all supported platform checks, including `gh api` where needed. Verify the signed commit and annotated tag with local Git and GPG.
+- Check the native Contributors row visually. A correct API response alone cannot prove the avatars appeared. A signed-in contributor may see one highlighted mention.
 - If CLI access fails, report the verification gap. No connector fallback, tag push or rerun.
