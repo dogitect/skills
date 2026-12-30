@@ -2,7 +2,11 @@
 
 ## Reconstruct the facts
 
-Use the verified range for the version in question. Match direct commits, co-authors and merged PRs to actual contributors and the relevant Issues. Resolve names case-insensitively and use the verified account spelling throughout. Check repository, number and outcome using the Issue workflow. A commit or PR number cannot stand in for an Issue. Flag missing evidence outside the draft and pause publication until resolved.
+Use the verified range for the version in question. Match direct commits, co-authors and merged PRs to actual contributors and outcomes. Resolve names case-insensitively and use the verified account spelling throughout. Flag missing evidence outside the draft. A request for copy ends with the text and any gaps.
+
+- **Where Issues are required**, use `issues` to verify the repository, Issue number and outcome for each change. Follow the required renderer, including its attribution checks.
+- **For exempt work**, use verified attribution and permitted evidence links, such as the relevant PR or commit, in the approved format. Skip Issue lookups and references. Never create placeholders, invent numbers or present a PR as an Issue.
+- If evidence is missing or a mandatory renderer requires an Issue that the policy omits, flag the conflict and pause publication. Preserve the renderer and all signing and distribution checks.
 
 ## Write for users
 
@@ -10,13 +14,13 @@ Use the exact version tag alone as the title. Open the body with one short Briti
 
 - `## New Features` covers new capabilities and designs.
 - `## What's Changed` covers improvements, fixes and compatibility changes. Give necessary upgrade actions and risks alongside the affected change.
-- `## New Contributors` is optional. Use it only when the project allows it and earlier history confirms the first contribution. Credit each newcomer once and cite the verified first Issue.
+- `## New Contributors` is optional. Use it only when the project allows it and earlier history confirms the first contribution. Credit each newcomer once and cite the verified first contribution in the applicable format.
 
-Use one concise bullet per outcome with native `by @handle in #123` credit on every change, including repeated credits. Keep the first-contribution line in the form shown below unless the approved project renderer requires a different input. Leave the native contributor display to GitHub. Omit manual profile links, comparison links, downloads, decorative summaries and technical footers.
+Use one concise bullet per outcome and repeat the credit on every change. When Issues are required, use native `by @handle in #123` credit and the first-contribution form below unless the approved project renderer requires a different input. Leave the native contributor display to GitHub. Omit manual profile links, comparison links, downloads, decorative summaries and technical footers.
 
 ## Example
 
-This fictional release uses `v1.3.0` as its title.
+This fictional project requires Issues and uses `v1.3.0` as its release title.
 
 ```markdown
 You can now export a handbook as a PDF with consistent page numbers and table headings.

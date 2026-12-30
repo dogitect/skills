@@ -1,5 +1,7 @@
 # Issue handling
 
+Use this guide for applicable Issues only. For a private draft, use the available facts and stop at the text. For verification, use only the read checks and report gaps. Keep every write within the authorised scope.
+
 ## Find the work
 
 Search all states using a distinctive symptom, affected component and related references. Broaden the search or paginate when a result set is incomplete.
@@ -13,11 +15,11 @@ Compare the outcome and boundaries in the body and comments. Reuse an exact matc
 
 ## Compose the body
 
-Use these headings in order. Choose one middle section.
+Follow the required project template. Otherwise use these four headings in order, choosing the middle section that fits the work.
 
 - `## Goal` — one short paragraph on the purpose and expected outcome.
 - `## Scope` — identify what changes and what stays unchanged for features and maintenance. For a reproducible problem use `## Reproduce the workflow` instead. Give necessary context, numbered steps, expected behaviour and the actual observation. Mark unverified reports as such.
-- `## Acceptance criteria` — name observable outcomes and boundaries. Use a sentence for a small fix or separate checks for independent paths.
+- `## Acceptance criteria` — name observable outcomes and boundaries. For a reproducible defect, include a behaviour to preserve and a key non-goal. Use a sentence for a small fix or separate checks for independent paths.
 - `## Delivery and verification` — start with what remains to check. Replace plans with verified results and direct evidence as work progresses. Add risks, dependencies or recovery only where material.
 
 ### Example of a reported bug
@@ -38,7 +40,7 @@ In version 1.1, open the documentation home page.
 The selected article should open. The page is blank instead.
 
 ## Acceptance criteria
-Enter opens the selected result. Clicking a result still opens the same article.
+Enter opens the selected result. Clicking a result still opens the same article. Leave search ranking unchanged.
 
 ## Delivery and verification
 Pending a regression check on both keyboard and pointer paths.
@@ -62,16 +64,22 @@ gh api graphql -f owner="${repo%/*}" -f name="${repo#*/}" -f query='
   }'
 ```
 
-If the repository requires a native field, resolve it [before writing](#native-priority). For an authorised creation with confirmed fields, use the verified values. Omit an unsupported optional field and report it. An access failure leaves support unknown. Do not change repository settings.
+If the repository requires a native field, resolve it [before writing](#native-priority). For authorised creation, use the verified values below unless a required field needs GraphQL. Check `gh issue create --help` and supported JSON fields first. Omit an unsupported optional field and report it. An access failure leaves support unknown. Do not change repository settings.
 
 ```sh
 gh issue create -R "$repo" --title "$title" --body-file "$file" \
   --assignee "$assignee" --label "$label" --type "$type"
 ```
 
-Use `gh issue edit "$number" -R "$repo"` with the relevant `--add-assignee`, `--add-label`, `--type` or `--body-file` options. For missing-fields-only work, add a label only if `labels` is empty and set Type only if `issueType` is null. Skip complete records. A failed lookup cannot establish absence.
+For an authorised update, use `gh issue edit "$number" -R "$repo"` with the relevant `--add-assignee`, `--add-label`, `--type` or `--body-file` options. For missing-fields-only work, add a label only if `labels` is empty and set Type only if `issueType` is null. Skip complete records. A failed lookup cannot establish absence.
 
-Keep the delivery section current. Use `gh issue comment "$number" -R "$repo" --body-file "$update"` for a material decision or evidence that merits a dated entry. Link the PR, commits and Release as applicable. Distinguish local checks, integration, distribution and production. Preserve historical digests. When closure criteria are satisfied use `gh issue close "$number" -R "$repo" --reason completed`. Repeat the view above after each write. Compare assignee logins, labels, native type, any required fields, state and reason as well as the saved content.
+## Record progress or close
+
+When authorised, update the delivery section. Use `gh issue comment "$number" -R "$repo" --body-file "$update"` for a material decision or evidence that merits a dated entry. Link the PR, commits and Release as applicable. Distinguish local checks, integration, distribution and production. Preserve historical digests. Verify the result after each write before taking another action.
+
+Check actual acceptance and required delivery evidence. For unversioned work, check the integrated result on the required branch and note why publication or deployment does not apply. An optional release need not delay closure. Report missing evidence and keep incomplete work open.
+
+Close only when closure is authorised and all conditions are met. Use `gh issue close "$number" -R "$repo" --reason completed`. Repeat the [record check](#find-the-work) after each write. Compare assignee logins, labels, native type, any required fields, state and reason as well as the saved content.
 
 ## Native Priority
 
@@ -92,7 +100,7 @@ gh api graphql --paginate -f owner="${repo%/*}" -f name="${repo#*/}" -f query='
 
 Require visibility and one matching `Priority` field and option across all pages. Keep their GraphQL IDs separate from REST numeric IDs. For an existing Issue, first read its current value and check `viewerCanSetFields` on that Issue. Use the Issue node ID for the mutation. Leave an already correct value alone.
 
-For a new Issue requiring Priority at creation, use `gh api graphql --input "$payload"` with `createIssue(input: $input)`. Build `variables.input` as `CreateIssueInput!` with `repositoryId`, `title`, `body`, `assigneeIds`, `labelIds`, the supported `issueTypeId` and `issueFields: [{fieldId, singleSelectOptionId}]`. Resolve each node ID independently. Request `issue { number url }` and reuse the returned record. Use one creation path only.
+If an authorised new Issue needs Priority at creation, use `gh api graphql --input "$payload"` with `createIssue(input: $input)`. Build `variables.input` as `CreateIssueInput!` with `repositoryId`, `title`, `body`, `assigneeIds`, `labelIds`, the supported `issueTypeId` and `issueFields: [{fieldId, singleSelectOptionId}]`. Resolve each node ID independently. Request `issue { number url }` and reuse the returned record. Use one creation path only.
 
 For a permitted update, set only the selected value. Supply the verified IDs as variables.
 

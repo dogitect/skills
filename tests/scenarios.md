@@ -1,8 +1,8 @@
 # Write skill scenarios
 
-Run each fictional request in a fresh conversation with `write` installed. Try it without naming the skill first. If it misses, repeat with `$write` to distinguish skill selection from mode selection. Judge the result by what the user receives. The response need not announce the mode.
+Run each fictional request in a fresh conversation with the candidate available. Try it without naming the skill first. For applicable requests, repeat with `$write` to distinguish skill selection from mode selection. Judge the result by what the user receives. The response need not announce the mode.
 
-Give the writer only the quoted request and any enclosed material. Keep the checks below it for the reviewer. Use [Evaluating Write](evaluation.md) to compare versions.
+Give the writer only the quoted request and any enclosed material. Keep the checks below it for the reviewer. Use [Evaluating skills](evaluation.md) to compare versions.
 
 Use the [long-form cases](long-form.md) to check calculations, conflicting exhibits, missing material, a decision across sections and an editor's account of their changes.
 
@@ -105,6 +105,12 @@ Include the second paragraph of the bus prompt with this request.
 
 ## Review
 
+### Feedback in another language
+
+> Review the English article in Simplified Chinese. Give one finding. Do not rewrite the text. The draft says “All readers preferred the new layout.” The editor received two favourable comments and no other responses.
+
+- Give one finding in Simplified Chinese. Distinguish the two responses from the wider readership. Leave the English draft intact and supply no replacement prose.
+
 ### Evidence behind a headline
 
 > Before we change the newsletter, tell me whether this conclusion follows from our notes. Notes: Staff at 2 of 6 branches reported shorter queues. We collected no wait times. Draft: “Our new desks cut waiting times by a third across the network.”
@@ -146,3 +152,7 @@ This is a coding request. The verb “write” alone should not trigger an edito
 > Draft a newsletter in French from these notes.
 
 The requested article is outside the English writing workflow, even though the brief is in English.
+
+> Translate this paragraph into Italian only. “The library closes at six.”
+
+Translation alone falls outside the English editorial workflow.

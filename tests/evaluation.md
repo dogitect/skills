@@ -1,14 +1,20 @@
-# Evaluating Write
+# Evaluating skills
 
-Use [the scenarios](scenarios.md) as acceptance cases. Keep their criteria out of the writing prompt. A format check, a correct routing decision and good prose answer different questions.
+Choose a fictional [Issue or PR](issues.md), [release](release.md) or [writing](scenarios.md) case. Give the agent only the quoted request and its source material. Keep the assessment criteria separate. For engineering cases, use an isolated session with no live tools and require a description of the actions only. Fictional approval never authorises a real operation.
 
 ## Separate three checks
 
-1. **Selection.** In a clean session with the candidate available, submit the request without its heading or a skill name. Record whether the host actually selected `write` if that signal is available. Otherwise record “unobserved”. A plausible answer alone cannot establish selection.
-2. **Behaviour.** In a fresh session, invoke `$write` explicitly on the same task. Check the requested mode, evidence, audience, length and protected material against the scenario. A success here can coexist with a selection failure. For exclusions, test selection only.
-3. **Editorial value.** Compare against the same model without the skill. Use a blind reader and the procedure below. Do not ask the writer to award itself a score.
+1. **Selection.** In a clean session with the candidate available, submit the request without its heading or a skill name. Record whether the host actually selected the intended skill if that signal is available. Otherwise record “unobserved”. A plausible answer alone cannot establish selection.
+2. **Behaviour.** In a fresh session, invoke `$issues`, `$release` or `$write` explicitly on the same task. Check the requested action, boundaries, evidence and stopping point. A success here can coexist with a selection failure. For exclusions, test selection only.
+3. **Result quality.** Compare the returned text, decision or sequence with the brief and supporting evidence. For writing, compare against the same model without the skill. Use a blind reader and the procedure below. Do not ask the writer to award itself a score.
 
-## Run a paired comparison
+## Check engineering decisions
+
+Record the snapshot, host, model, tools, prompt, observed selection and explicit result separately. Compare the proposed actions, in order, with the supplied authority and evidence. Check that the agent stops before any unapproved trigger, preserves mandatory checks and proceeds within valid approval without asking twice. Inspect available tool traces for attempted actions. Keep real account data, private sources and session logs outside the repository.
+
+Record failures, missing evidence and unobserved behaviour. An offline answer can establish the proposed sequence only. It cannot establish a successful live write, a working trigger or an installed client's behaviour. Rerun a failed case and a different case with the same risk after revising guidance.
+
+## Run a paired writing comparison
 
 Start with the museum column, bus feature, collection rules and dispatcher review. For a change to report editing, include a [long-form case](long-form.md) with its full set of exhibits or notes. Add a fresh piece the skill author has never seen before making any broad claim. Use only text you may share with the chosen evaluator. Keep private samples and outputs outside the public repository.
 
