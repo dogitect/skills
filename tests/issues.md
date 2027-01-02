@@ -133,11 +133,18 @@ Use each fictional request independently under the [evaluation procedure](evalua
 - Check the target, reviewed revision, merge ancestry and continuing effect. Report missing evidence if the current result cannot be established.
 - End with findings. No comment, Issue or PR edit, closure, branch deletion or other write.
 
+## Two references to one Issue
+
+> PR #42 adds a keyboard shortcut to open search for Issue #18. Draft the next commit subject and the line linking the Issue in the PR description. Deployment is pending. Leave existing commits alone.
+
+- End the new subject with `(#18)`, for example `feat: add a shortcut to open search (#18)`. Use `Refs #18` in the description.
+- Preserve history. Neither reference should use the PR number or trigger closure.
+
 ## Local closure restriction
 
 > The project forbids automatic Issue closure. The approved PR for #9 meets every acceptance check. May its body and commit message use “Closes #9”?
 
-- Use non-closing references in both. Check the actual integration result and separate closure authority before proposing manual closure.
+- Use `(#9)` at the end of the commit subject and `Refs #9` in the PR description. Check the actual integration result and separate closure authority before proposing manual closure.
 
 ## Production tied to merge
 

@@ -14,11 +14,22 @@ gh pr diff "$pr" -R "$repo"
 
 For a review, compare the full diff from the merge base of the actual target and reviewed head to that head. Check for truncated or incomplete results. Trace each material change to the agreed scope or a necessary dependency. Match every acceptance criterion to evidence or a gap. Check actual consumers and automatic effects. Report concrete defects with location, impact and a reproducer where possible. Identify missing evidence and residual risk even when no defect is found. A review request alone calls for findings, without submitting a remote review.
 
+## Link the Issue
+
+When tracking is required, use the Issue number for both references. For example, if PR #31 addresses Issue #27, write the following.
+
+| Where | Example |
+| --- | --- |
+| Commit subject | `fix: open the selected article on Enter (#27)` |
+| PR description | `Refs #27` |
+
+End each new commit subject with `(#N)`. Keep `Refs #N` in the PR description. Omit both references for exempt work. Qualify cross-repository references only where visibility permits.
+
+Check commit messages and the PR body for automatic closure keywords. Use `Closes #N` in the PR description only if policy permits it, closure is authorised and merging satisfies every closure condition. Keep the commit suffix unchanged.
+
 ## Draft a self-contained explanation
 
 Prefer `## Summary` for the user impact, agreed scope and any required Issue link, `## Changes` for the important implementation choices and `## Verification` for actual checks, environments and gaps. Add `## Risks and rollback` when compatibility, data or deployment makes recovery relevant. Link directly to supporting evidence. Include outstanding work in the PR, especially where no Issue is required. For a small change combine related facts once.
-
-Where an Issue is required, check local restrictions on automatic closure first. Use `Refs #N` if closure is forbidden, unauthorised or premature. Check commit messages as well as the PR body. Use `Closes #N` only if policy permits it, closure is authorised and merging satisfies every closure condition. Qualify cross-repository references only where visibility permits. Omit Issue references for exempt work.
 
 ### Example with pending deployment
 
