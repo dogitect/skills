@@ -18,7 +18,7 @@ Apply the global **GitHub and Git**, **Work records** and **Delivery** instructi
 
 Determine whether the applicable policy requires an Issue for this work. Disabled Issues, a template or missing access cannot establish an exemption.
 
-- Where required, use [Issue handling](references/issues.md) for intake, classification, progress and closure. If a required record cannot be secured, report the blocker and pause dependent implementation. Independent checks may continue.
+- Where required, use [Issue handling](references/issues.md) for intake, classification, [performance comparisons](references/issues.md#compare-performance) and [progress comments and closure](references/issues.md#record-progress-or-close). If a required record cannot be secured, report the blocker and pause dependent implementation. Independent checks may continue.
 - For exempt work, skip Issue searches, creation, classification, references, updates and closure. Never create a placeholder or move tracking elsewhere. Record scope, checks, evidence and outstanding work in the applicable PR or authorised handover.
 - Use [Pull request handling](references/pull-requests.md) for PRs and integration in either case. Keep all applicable assignment, label, signature, review, security and delivery requirements.
 - Handle applicable work records here. Route Release Notes and versioned delivery to `release`.

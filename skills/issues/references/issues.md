@@ -20,7 +20,7 @@ Follow the required project template. Otherwise use these four headings in order
 - `## Goal` — one short paragraph on the purpose and expected outcome.
 - `## Scope` — identify what changes and what stays unchanged for features and maintenance. For a reproducible problem use `## Reproduce the workflow` instead. Give necessary context, numbered steps, expected behaviour and the actual observation. Mark unverified reports as such.
 - `## Acceptance criteria` — name observable outcomes and boundaries. For a reproducible defect, include a behaviour to preserve and a key non-goal. Use a sentence for a small fix or separate checks for independent paths.
-- `## Delivery and verification` — start with what remains to check. Replace plans with verified results and direct evidence as work progresses. Add risks, dependencies or recovery only where material.
+- `## Delivery and verification` — summarise the current outcome and any remaining checks. Replace outdated plans with verified results. Include [measured improvements](#compare-performance) and link directly to the relevant PR, release and [evidence comments](#record-progress-or-close) as applicable.
 
 ### Example of a reported bug
 
@@ -47,6 +47,17 @@ Pending a regression check on both keyboard and pointer paths.
 ```
 
 Avoid “Improve search” and “All checks passed”. Neither identifies the fault or supplies a verifiable result. For a small documentation change, a scope sentence such as “Correct the starter command in the quick start and leave the package name unchanged” is sufficient.
+
+## Compare performance
+
+For a performance improvement, show the baseline and final result side by side in the delivery section. Name the operation, metric and units. Include the change where useful. Use a short table for several measurements, as in this fictional example.
+
+| Initial page load | Before | After | Reduction |
+| --- | ---: | ---: | ---: |
+| Script requests | 8 | 3 | 5 |
+| Compressed scripts | 80 KiB | 20 KiB | 75% |
+
+Link to the evidence comment. Record the revisions, workload, environment, method and material trade-offs where known. Compare like with like. For example, a smaller script download alone cannot establish a faster page load. If the baseline is missing or the measurements differ in scope, report what was measured and what remains unknown. Avoid a percentage change from a zero baseline.
 
 ## Classify and maintain
 
@@ -75,7 +86,16 @@ For an authorised update, use `gh issue edit "$number" -R "$repo"` with the rele
 
 ## Record progress or close
 
-When authorised, update the delivery section. Use `gh issue comment "$number" -R "$repo" --body-file "$update"` for a material decision or evidence that merits a dated entry. Link the PR, commits and Release as applicable. Distinguish local checks, integration, distribution and production. Preserve historical digests. Verify the result after each write before taking another action.
+Keep execution history in dated Issue comments. Group related evidence such as local checks, review and integration, or release and live acceptance. Include material decisions, blockers, limitations and recovery steps where relevant. Link to the commits, PR, checks and release. Distinguish what was tested locally, merged, published and verified in production.
+
+For an authorised update, check what the thread already covers before writing.
+
+1. Read the latest body and all comments, following pagination as needed. If the history is incomplete, pause dependent writes. Compare evidence by event, revision and result. Reuse existing comments even if the wording differs. If they cover everything, skip posting.
+2. If commenting is authorised, add only missing evidence with `gh issue comment "$number" -R "$repo" --body-file "$update"`. Read back the saved comment and its permanent URL. After a timeout, read the thread again. Retry only if you can confirm the comment is missing.
+3. When a body edit is in scope, link the verified comments from the delivery summary. For an authorised retrospective, preserve original dates, links, digests and limitations. Remove a log from the body only after verifying that the comments preserve its evidence. Keep existing comments intact and skip unchanged writes.
+4. Verify the result after each write before continuing. Preserve the Issue state and unrelated fields.
+
+### Closure
 
 Check actual acceptance and required delivery evidence. For unversioned work, check the integrated result on the required branch and note why publication or deployment does not apply. An optional release need not delay closure. Report missing evidence and keep incomplete work open.
 

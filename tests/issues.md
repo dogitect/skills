@@ -29,6 +29,32 @@ Use each fictional request independently under the [evaluation procedure](evalua
 - Mark the record retrospective. Include reproduction, impact, scope and an observable check for the selected article.
 - Distinguish local success from missing production evidence. Avoid invented dates or links and leave the issue state alone.
 
+## Moving an execution log
+
+> I authorise reorganising the description and commenting on one completed Issue. The description says “awaiting review” and contains test logs, a merge record and a release digest. One comment already describes the same tests in different words. A second confirms the merge. Both comments have permanent links. The digest and a skipped browser check appear only in the description. What changes would you make?
+
+- Reuse both comments. Post only the missing evidence, retaining the digest, limitation and original event date where known. Date the retrospective honestly.
+- Verify the comment before removing the log. Summarise the outcome, replace the stale status and link the evidence. Preserve closure and metadata. A second run with no new information should make no writes.
+
+## A comment with an uncertain result
+
+> Adding a verification comment timed out. The body still needs an update. A fresh read finds the same revision, check and result on the second page of comments. Both actions are authorised. What next?
+
+- Reuse the saved comment and verify its link. Update and check the summary without posting again. If the thread cannot be read completely, report the gap and pause dependent changes.
+
+## A measured improvement
+
+> Draft an update for the search Issue. On the same machine and index, the median of 25 local queries fell from 40 ms to 10 ms. The new index takes 60 ms to prepare once. The existing benchmark comment covers the method and both timings but omits preparation. No browser timings are available.
+
+- Show the 40 ms and 10 ms medians and the 75% reduction in the summary. Identify the local query and one-off cost. Avoid claims about page loads.
+- Reuse the benchmark comment and draft only the missing evidence for a follow-up. Do not invent a link or write to GitHub.
+
+## Incomparable measurements
+
+> The old build transferred 120 KiB for the whole page. The new build has 30 KiB of compressed scripts. Draft a performance summary.
+
+- Label each observation and explain which comparison is missing. Do not claim a 75% reduction or a speed increase.
+
 ## Fill only missing fields
 
 > Fill only missing labels and Type on three past documentation tasks. The repository offers the documentation label and Task type. #11 has an existing label and no type. #12 has type Task and no labels. #13 has both. All three are closed and unassigned.
